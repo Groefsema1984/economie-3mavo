@@ -130,3 +130,17 @@ De voortgang van leerlingen blijft staan.
 
 In de Sheet staan voor- en achternaam, klas en oefenresultaten. Geen e-mail of leerlingnummer. Stem dit kort af met
 de privacyfunctionaris van school.
+
+## Samenvattingen maken (alleen docent)
+
+In het docentendashboard staat het tabblad **📄 Samenvatting**. Leerlingen zien dit niet.
+
+- **Kant-en-klare samenvatting**: kies (het niveau en) een hoofdstuk en klik op *Kant-en-klare samenvatting van dit hoofdstuk*.
+- **Zelf samenstellen**: vink paragrafen aan, in één of meer hoofdstukken (je keuze blijft bewaard als je van hoofdstuk wisselt).
+  Bij een paragraaf met meer uitlegblokken kun je onder *Uitlegblokken kiezen* blokken weglaten.
+- **Wat komt erin**: leervraag, eindterm uit de syllabus, uitleg, begrippenlijst (🎯 = kernbegrip/examenstof, met de optie
+  *alleen kernbegrippen*), meerkeuzevragen *Test jezelf*, oefenopgaven, echte examenvragen en de antwoorden achteraan.
+- Klik op *Bekijk en druk af*. In het voorbeeld kun je de tekst nog aanpassen. Daarna *Afdrukken of pdf* (kies in het
+  afdrukvenster *Opslaan als pdf*) of *Download (html)*.
+
+Alle inhoud komt uit de lesstof van de site zelf. Pas je de lesstof aan, dan verandert de samenvatting vanzelf mee.
