@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.join(d,'..','gedeeld'))
 from bouw import bouw
 import re,json
 eigen=['site.js','data-basis.js','data-h1.js','data-h2.js','data-h3.js','data-h4.js','data-h5.js','data-h6.js','data-h7.js','data-h8.js','data-nieuw.js','data-uitleg.js','data-examen.js','core.js','ui.js','examen.js','extra.js','lagen.js','docent.js','oud.js','data-verbeterd.js']
-modules=['account.js','top5.js','signalen.js','samenvatting.js','kwaliteit.js','update.js']
+modules=['account.js','top5.js','signalen.js','samenvatting.js','kwaliteit.js','mclengte.js','update.js']
 # lagen per begrip uit lagen.txt (begrip = k/m/v)
 laag={}
 for l in open(os.path.join(d,'lagen.txt'),encoding='utf-8').read().split('\n'):
