@@ -325,6 +325,10 @@ th{font:800 12px var(--kop);text-transform:uppercase;letter-spacing:.05em;color:
 .laag.v{background:color-mix(in srgb,var(--zacht,#888) 18%,transparent);color:var(--ink)}
 .chip.laag{font-size:13px}
 
+/* ===== Gedeelde stijlen (map gedeeld/, in alle oefensites gelijk) ===== */
+.t5balk{display:block;height:6px;border-radius:3px;background:var(--bg);margin:5px 0 3px;overflow:hidden}
+.t5balk i{display:block;height:100%;background:var(--acc);border-radius:3px}
+
 </style>
 </head>
 <body>
@@ -335,6 +339,23 @@ th{font:800 12px var(--kop);text-transform:uppercase;letter-spacing:.05em;color:
 <div id="app"></div>
 <script>
 const BEGRIP_LAAG = {"A-merk": "m", "B-merk": "v", "Basisbehoefte": "m", "Begroting": "k", "Budget": "k", "Budgetteren": "m", "CBS": "k", "Commerciële invloed": "v", "Commerciële reclame": "v", "Consumeren": "m", "Dagelijkse uitgaven": "m", "Deflatie": "m", "Diensten": "k", "Doelgroep": "m", "Gebruiksgoederen": "v", "Goederen": "k", "Huismerk": "m", "Ideële reclame": "v", "Incidentele uitgaven": "k", "Indexcijfer": "k", "Inflatie": "k", "Informatieve reclame": "v", "Inkomen in natura": "m", "Inkomen uit arbeid": "k", "Inkomen uit bezit": "k", "Koopkracht": "k", "Marketingmix": "k", "Merkreclame": "v", "Nibud": "k", "Nominaal inkomen": "m", "Overdrachtsinkomen": "m", "Overige behoeften": "v", "Prioriteiten stellen": "m", "Reëel inkomen": "m", "Reserveren": "k", "Schaarste": "m", "Sociale invloed": "v", "Vaste lasten": "k", "Verbruiksgoederen": "v", "Vrije goederen": "v", "Welvaart": "k", "Zelfvoorziening": "k", "Aflossen": "k", "Chartaal geld": "m", "Giraal geld": "m", "Directe ruil": "v", "Indirecte ruil": "v", "Krediet": "k", "Kredietkosten": "k", "Rente": "k", "Saldo": "k", "Sparen": "k", "Budgetplan": "v", "Spaarmotieven": "m", "Spaardeposito": "v", "Enkelvoudige rente": "v", "Samengestelde rente": "m", "Groeifactor": "m", "Nominale rente": "m", "Reële rente": "k", "Beleggen": "k", "Rendement": "k", "Aandelen": "k", "Obligaties": "m", "Cryptomunten": "v", "Leenmotieven": "v", "Persoonlijke lening": "k", "Koop op afbetaling": "m", "Private lease": "v", "Salariskrediet": "v", "Hypothecaire lening": "k", "Onderpand": "m", "Ruilmiddel": "m", "Rekenmiddel": "m", "Spaarmiddel": "v", "Debetsaldo": "k", "Creditsaldo": "m", "Creditrente": "m", "Debetrente": "m", "Geldkringloop": "v", "ECB": "k", "Vraag": "k", "Aanbod": "k", "Concrete markt": "v", "Abstracte markt": "v", "Afzet": "k", "Omzet": "k", "Btw": "k", "Consumentenprijs": "k", "Brutowinstopslag": "k", "Produceren": "k", "Productiefactoren": "m", "Pacht": "m", "Investeren": "k", "Afschrijving": "k", "Vaste kosten": "k", "Variabele kosten": "k", "Kostprijs": "k", "Toegevoegde waarde": "k", "Brutowinst": "k", "Inkoopwaarde": "k", "Nettowinst": "k", "Arbeidsproductiviteit": "k", "Productiecapaciteit": "k", "MVO": "m", "Externe effecten": "k", "Evenwichtsprijs": "k", "Evenwichtshoeveelheid": "v", "Maximumprijs": "v", "Minimumprijs": "m", "Transparante markt": "v", "Marktaandeel": "k", "Fusie": "m", "Prijzenoorlog": "v", "Homogene goederen": "m", "Heterogene goederen": "k", "Volkomen concurrentie": "k", "Monopolistische concurrentie": "k", "Oligopolie": "k", "Monopolie": "k", "Kartel": "m", "ACM": "v", "Arbeidsovereenkomst": "v", "Werkgever": "k", "Werknemer": "k", "Brutoloon": "m", "Nettoloon": "k", "Loonheffing": "k", "Deeltijdbaan": "m", "Voltijdbaan": "v", "Arbowet": "v", "Arbeidstijdenwet": "v", "UWV": "k", "Vacature": "k", "Minimumloon": "m", "Minimumjeugdloon": "v", "Cao": "m", "Gelijke behandeling": "v", "Arbeidsmotieven": "v", "Informele sector": "m", "Zwart werk": "v", "Mantelzorg": "m", "Vrijwilligerswerk": "m", "Vaste baan": "m", "Flexibele baan": "v", "Primaire arbeidsvoorwaarden": "v", "Secundaire arbeidsvoorwaarden": "m", "Productiesectoren": "m", "Arbeidsverdeling": "m", "Zzp'er": "k", "Loondienst": "k", "Eenmanszaak": "k", "VOF": "k", "BV": "k", "NV": "k", "Stichting": "k", "Dividend": "k", "Aansprakelijkheid": "k", "Overname": "m", "Vraag naar arbeid": "k", "Aanbod van arbeid": "k", "Beroepsbevolking": "k", "Krappe arbeidsmarkt": "k", "Ruime arbeidsmarkt": "v", "Loon-prijsspiraal": "v", "Geregistreerde werkloosheid": "m", "Verborgen werkloosheid": "k", "Manjaren": "v", "Conjuncturele werkloosheid": "k", "Structurele werkloosheid": "k", "Frictiewerkloosheid": "m", "Seizoenswerkloosheid": "m", "Regionale werkloosheid": "v", "Loonkostensubsidie": "v", "Overheid": "k", "Rijksoverheid": "k", "Provincie": "k", "Gemeente": "k", "Infrastructuur": "k", "Subsidie": "k", "Accijns": "k", "Collectieve goederen": "k", "Collectieve sector": "k", "Particuliere sector": "m", "Marktwerking": "v", "Privatisering": "v", "Nationaliseren": "v", "Planeconomie": "v", "Vrijemarkteconomie": "v", "Sociale markteconomie": "v", "CPB": "k", "SER": "m", "Bbp": "v", "Economische groei": "k", "Recessie": "m", "Economische crisis": "k", "Solidariteitsbeginsel": "k", "Volksverzekeringen": "k", "Werknemersverzekeringen": "k", "Sociale voorzieningen": "k", "Sociale zekerheid": "k", "Sociaal minimum": "m", "Verzorgingsstaat": "m", "AOW": "k", "WW": "k", "Bijstand": "k", "Vergrijzing": "k", "Rijksbegroting": "k", "Miljoenennota": "m", "Begrotingstekort": "k", "Begrotingsoverschot": "v", "Staatsschuld": "k", "Directe belastingen": "k", "Indirecte belastingen": "k", "Vennootschapsbelasting": "k", "OZB": "k", "Leges": "m", "Rioolheffing": "m", "Motorrijtuigenbelasting": "k", "Primair inkomen": "m", "Secundair inkomen": "m", "Toeslagen": "m", "Loonbelasting": "k", "Inkomstenbelasting": "k", "Aangifte": "m", "Boxensysteem": "m", "Belastbaar inkomen": "k", "Eigenwoningforfait": "m", "Aftrekposten": "m", "Schijventarief": "m", "Progressief tarief": "m", "Degressief tarief": "v", "Proportioneel tarief": "v", "Vermogen": "k", "Heffingsvrij vermogen": "v", "Fictief rendement": "v", "Vermogensrendementsheffing": "k", "Heffingskorting": "k", "Arbeidskorting": "k", "Actieven": "k", "Inactieven": "k", "Herverdeling": "m", "Nivellering": "k", "Denivellering": "k", "Draagkrachtbeginsel": "k", "Profijtbeginsel": "k", "BPM": "v", "Belastingontduiking": "v", "Belastingontwijking": "v", "Export": "k", "Import": "k", "Wederuitvoer": "m", "Nationaal inkomen": "k", "Exportquote": "k", "Importquote": "m", "Open economie": "k", "Dekkingsgraad": "v", "Ruilvoet": "k", "Betalingsbalans": "k", "Handelsoverschot": "m", "Vreemde valuta": "m", "Wisselkoers": "k", "EU": "k", "Interne markt": "v", "Harmonisatie": "v", "EMU": "k", "Eurozone": "m", "Prijsstabiliteit": "v", "Protectie": "k", "Invoerrechten": "k", "Contingentering": "m", "Invoerverbod": "m", "Exportsubsidie": "m", "Vrijhandel": "m", "Handelsverdrag": "m", "WTO": "m", "Handelsconsulaat": "v", "Globalisering": "v", "Internationale arbeidsverdeling": "v", "Specialisatie": "m", "Concurrentiepositie": "k", "Ontwikkelingsland": "k", "Noodhulp": "k", "Structurele hulp": "k", "Inkomen per hoofd": "k", "Gebrekkige maatstaf": "m", "Lorenzkromme": "k", "Vicieuze cirkel": "k", "Monocultuur": "k", "Analfabetisme": "m", "Ruilvoetverslechtering": "m", "Ontwikkelingssamenwerking": "m", "Gebonden hulp": "m", "Ongebonden hulp": "m", "Bilaterale hulp": "m", "Zachte lening": "v", "Kwijtschelding": "m", "Microkrediet": "m", "Grondstoffenovereenkomst": "m", "Buitenlandse investeringen": "v", "Wereldbank": "m", "IMF": "v", "VN": "m", "WHO": "m", "Fairtrade": "m", "Migratie": "v", "Modaal inkomen": "k", "Consumentenprijsindex": "k", "Basisjaar": "k", "Variabele lasten": "k", "Procentuele verandering": "k", "Hypotheek": "k", "Spaarrente": "k", "Koerswinst": "k", "Aandeelhouder": "k", "Rood staan": "k", "Betaalrekening": "k", "BKR": "k", "Bedrijfskosten": "k", "Verkoopprijs": "k", "Inkoopprijs": "k", "Faillissement": "k", "Maatschappelijke kosten": "k", "Prijsafspraken": "k", "Break-evenafzet": "k", "Werkgelegenheid": "k", "Werkloosheidspercentage": "k", "Scholing": "k", "Technologische ontwikkeling": "k", "Keten bestedingen": "k", "Uitkering": "k", "Bestedingen": "k", "3%-norm": "k", "60%-norm": "k", "Sociale premies": "k", "WIA": "k", "Pensioen": "k", "Zorgverzekering": "k", "Afvalstoffenheffing": "k", "Hondenbelasting": "k", "I/a-ratio": "k", "Individuele goederen": "k", "Inkomensverschillen": "k", "Lorenzcurve": "k", "Gemiddelde belastingdruk": "k", "Vrij verkeer": "k", "Importheffing": "k", "Dollarkoers": "k", "Doorvoer": "k", "Handelsbelemmeringen": "k", "Armoede": "k", "Landbouw": "k", "Grondstoffen": "k", "0,7%-norm": "k", "Wereldmarktprijs": "k", "NGO": "k", "Particuliere hulp": "k"};
+// ===== Instellingen van deze site =====
+// Alles wat in de gedeelde modules (map gedeeld/) per site verschilt, staat hier. De rest van gedeeld/ is in alle vier de oefensites gelijk.
+//  id          korte naam, ook gebruikt voor opslagsleutels (alle sites delen dezelfde github.io-origin, dus elke site een eigen sleutel)
+//  vak         naam van het vak zoals leerlingen en docent die zien
+//  examens     hoe de examens van deze site in teksten heten
+//  klasWissel  in de docentweergave van klas kunnen wisselen (zinvol als de inhoud per klas verschilt, zoals havo/vwo)
+const SITE = { id:'eco3m', vak:'Economie 3 mavo', examens:'de eindexamens economie vmbo-gt (2018-2026)', klasWissel:false };
+
+// Samenvattingstool (gedeeld/samenvatting.js)
+const SM_CFG = {
+  vak: 'Economie 3 mavo',
+  groep: 'wereld',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
+  exPerHfd: true,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
+  sleutel: 'eco3m-sm',  // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
+  bron: 'de hoofdstukken en begrippenlijsten op deze oefensite, de syllabus (eindtermen) en de centrale examens economie vmbo-gt'
+};
+
 // ===== Basisgegevens: domeinen, eindtermen (syllabus economie vmbo GT) en werelden =====
 const DOMEINEN = [
   {id:'con', naam:'Consumptie', kleur:'#e07a2f', icoon:'🛒'},
@@ -2113,13 +2134,14 @@ function exVanHfd(w){ const et=exEtVan(w); return EXAMEN.vragen.filter(v=>et.has
 
 SCHERMEN.examen = function(){
   const tot=EXAMEN.vragen.length, ok=EXAMEN.vragen.filter(beheerst).length;
-  const tabs=[['hfd','Per hoofdstuk'],['jaar','Per examen'],['domein','Per domein'],['tijd','Examen op tijd'],['print','Printen']].map(([k,t])=>`<button class="knop ${exTab===k?'':'zacht'}" onclick="exTab='${k}';go('examen')">${t}</button>`).join('');
+  const tabs=[['hfd','Per hoofdstuk'],['jaar','Per examen'],['top5','🔥 Top 5 onderwerpen'],['domein','Per domein'],['tijd','Examen op tijd'],['print','Printen']].map(([k,t])=>`<button class="knop ${exTab===k?'':'zacht'}" onclick="exTab='${k}';go('examen')">${t}</button>`).join('');
   let inhoud='';
   if(exTab==='hfd') inhoud=`<div class="kaart"><p class="zacht" style="margin-top:0;font-size:14px">Examenvragen over de stof van jouw hoofdstukken. Niet alles is al behandeld in de derde klas: wat je nog niet kent, komt in klas 4.</p>${WERELDEN.filter(w=>LEVELS[w.id]).map(w=>{const v=exVanHfd(w.id); const b=v.filter(beheerst).length; return v.length?`<button class="lv" onclick="startExHfd('${w.id}')"><span class="med">${w.icoon}</span><span style="flex:1"><b>H${w.nr} ${esc(w.naam)}</b><small>${v.length} vragen · ${b} beheerst · 10 per ronde, je zwakke vragen eerst</small><div class="balk" style="margin-top:6px"><i style="width:${Math.round(b/v.length*100)}%"></i></div></span><span class="zacht">›</span></button>`:''}).join('')}</div>`;
   else if(exTab==='jaar') inhoud=`<div class="kaart">${exLijst().map(({c,v})=>{const b=v.filter(beheerst).length; return `<button class="lv" onclick="startExamen('${c}')"><span class="med">${b===v.length?'🏆':'📄'}</span><span style="flex:1"><b>Examen ${exNaam(c)}</b><small>${v.length} vragen (${v.filter(x=>x.t==='ex').length} meerkeuze) · ${b} beheerst</small><div class="balk" style="margin-top:6px"><i style="width:${Math.round(b/v.length*100)}%"></i></div></span><span class="zacht">›</span></button>`}).join('')}</div>`;
   else if(exTab==='domein') inhoud=`<div class="kaart">${DOMEINEN.filter(d=>d.id!=='rek').map(d=>{const v=EXAMEN.vragen.filter(x=>x.d===d.id); const b=v.filter(beheerst).length; return `<button class="lv" onclick="startExDomein('${d.id}')"><span class="med">${d.icoon}</span><span style="flex:1"><b>${d.naam}</b><small>${v.length} vragen · ${b} beheerst · 10 per ronde, je zwakke vragen eerst</small><div class="balk" style="margin-top:6px"><i style="width:${Math.round(b/v.length*100)}%;background:${d.kleur}"></i></div></span><span class="zacht">›</span></button>`}).join('')}
      <button class="lv" onclick="startExMix()"><span class="med">🎲</span><span style="flex:1"><b>Alles door elkaar</b><small>10 willekeurige examenvragen</small></span><span class="zacht">›</span></button></div>`;
   else if(exTab==='tijd') inhoud=exTijdLijst();
+  else if(exTab==='top5'&&typeof top5Inhoud==='function') inhoud=top5Inhoud("go('examen')");
   else inhoud=`<div class="kaart"><p style="margin-top:0">Kies wat je wilt printen. Je krijgt de vragen met de examenpagina's en bronnen, en met het vinkje ook de antwoorden en het antwoordmodel voor de docent.</p>
      <label class="label">Examen</label><select id="prSel"><option value="">Alle examens per domein…</option>${exLijst().map(({c,v})=>`<option value="${c}">Examen ${exNaam(c)} (${v.length} vragen)</option>`).join('')}</select>
      <label class="label">Of een domein</label><select id="prDom"><option value="">–</option>${DOMEINEN.filter(d=>d.id!=='rek').map(d=>`<option value="${d.id}">${d.naam}</option>`).join('')}</select>
@@ -2687,6 +2709,8 @@ function dKlasModusBlok(k, l){
 // Haalt alle leerlingen op via de server (actie 'overzicht') en toont ze in tabbladen.
 // Werkt ook met een oudere server: velden die ontbreken worden overgeslagen.
 let dTab='overzicht', dSel=null, dWereld='alle';
+// extra tabbladen uit de gedeelde modules: {id, t: knoptekst, f: functie(spelers) -> html, na: id van de tab waarachter hij komt}
+const DOC_TABS=[];
 const DOC_KEY='eco3m-docent';
 
 SCHERMEN.docent = function(){
@@ -2743,6 +2767,7 @@ function tekenDocent(){
   const sp=D.spelers.filter(s=>(dKlas==='alle'||s.klas===dKlas)&&(dStam==='alle'||s.stam===dStam));
   const tabs=[['overzicht','Overzicht'],['klassikaal','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
   if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
+  DOC_TABS.forEach(t=>{ const i=t.na?tabs.findIndex(x=>x[0]===t.na):-1; if(i>=0) tabs.splice(i+1,0,[t.id,t.t]); else tabs.push([t.id,t.t]) });
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
     <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle clusters</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
     <select style="max-width:150px" onchange="dStam=this.value;dSel=null;tekenDocent()"><option value="alle">Alle klassen</option>${stams.map(k=>`<option ${k===dStam?'selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -2755,7 +2780,7 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klassikaal:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
+  else inhoud = ({overzicht:dOverzicht,klassikaal:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab]||(DOC_TABS.find(t=>t.id===dTab)||{}).f||dOverzicht)(sp);
   o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
@@ -2996,19 +3021,266 @@ function oudBlok(){ const auto=oudeOpslag(); const al=S.oudImport;
 { const _home=SCHERMEN.home; SCHERMEN.home=function(){ const h=_home(); if(S.oudImport||!oudeOpslag()) return h;
   return h.replace('<div class="wrap">',`<div class="wrap"><div class="kaart" style="margin-bottom:14px;border:2px solid var(--oranje,#f08a09)"><b>Je hebt al gespeeld in de oude H3-game.</b><p class="zacht" style="margin:6px 0 10px">Neem je levels, oefentijd en munten mee naar hoofdstuk 3.</p><button class="knop" onclick="oudVanApparaat()">Neem mijn voortgang mee</button></div>`) } }
 
+// ===== Verbeterde versies van vragen =====
+// Sleutel = id van de oude vraag. De nieuwe versie vervangt de oude overal en krijgt een eigen id (oud id + '~2'),
+// zodat de cijfers van de nieuwe versie opnieuw beginnen. Velden zoals in de gewone vragen (t, q, o, a, u, p ...).
+// Voorbeeld:
+// 'D.h3.1.m02': { id:'D.h3.1.m02~2', t:'mc', q:'…', o:['goed','fout','fout','fout'], a:0, u:'uitleg' },
+const VERBETERD = {
+};
+
+// ===== Uitloggen en docentweergave (gedeeld) =====
+// Uitloggen: de voortgang staat op de server; met speler-ID en herstelcode haal je hem terug.
+// Docentweergave: de docent bekijkt de leerlingomgeving zonder eigen account. Er gaat niets naar de server (geen speler-ID).
+// Een account dat al op het apparaat stond wordt zolang apart bewaard (KEY_EIGEN) en komt terug bij "Stop".
+// Docentaccount (S.alles, zet je in de Data-tab van de server): alles staat open. Op sites met kijkKlas() kiest de docent welke klas hij bekijkt (S.dklas).
+const KEY_EIGEN = KEY + '-eigen';
+const lsLees = k => { try{ return localStorage.getItem(k) }catch(e){ return null } };
+const lsWeg = k => { try{ localStorage.removeItem(k) }catch(e){} };
+const acKlasLabel = k => typeof klasLabel==='function' ? klasLabel(k) : String(k||'');
+const acKijkKlas = () => typeof kijkKlas==='function' ? kijkKlas() : (S&&S.klas);
+
+function startDemo(klas){
+  if(S&&S.naam&&!S.demo){ try{ localStorage.setItem(KEY_EIGEN, JSON.stringify(S)) }catch(e){ melding('Kan het account op dit apparaat niet apart zetten.'); return } }
+  S=nieuweStaat(); S.naam='Docent'; S.klas=klas||KLASSEN[0]; S.demo=1;
+  if(typeof STAMKLASSEN!=='undefined') S.stam='';
+  bewaar(false); if(typeof zetThema==='function') zetThema();
+  melding(SITE.klasWissel?`Docentweergave ${acKlasLabel(S.klas)}. Wisselen of stoppen doe je onder Account.`:'Docentweergave. Stoppen doe je onder Account.',4000); go('home');
+}
+function wisselDemo(klas){ if(!S||!S.demo) return; S.klas=klas; bewaar(false); go('account') }
+function stopDemo(){
+  const eigen=lsLees(KEY_EIGEN); lsWeg(KEY_EIGEN);
+  if(eigen){ try{ S=Object.assign(nieuweStaat(),JSON.parse(eigen)); bewaar(false); if(typeof zetThema==='function') zetThema(); go('home'); if(serverModus()) sync(); return }catch(e){} }
+  S=null; lsWeg(KEY); lsWeg(KEY+'-reserve'); go('welkom');
+}
+
+let uitlogStap=false;
+// oud lokaal account, of een account dat de server niet kent: de voortgang kan niet naar de server, dus niet op de sync wachten
+const geenServerAccount = () => !S||!S.id||!S.code||/^LOKAAL-/i.test(S.id)||/Onbekend speler-ID/i.test(typeof syncFout==='string'?syncFout:'');
+async function uitloggen(){
+  if(!uitlogStap){ uitlogStap=true; go('account'); return }
+  if(serverModus()&&S&&!geenServerAccount()){ await sync(); if(syncStatus!=='ok'&&!geenServerAccount()){ melding('Je voortgang is nog niet opgeslagen op de server. Zorg voor internet en probeer het opnieuw.',5000); return } }
+  uitlogStap=false; S=null; lsWeg(KEY); lsWeg(KEY+'-reserve'); lsWeg(KEY_EIGEN); go('welkom'); melding('Je bent uitgelogd.');
+}
+
+// Alles open in de docentweergave en voor een docentaccount
+const allesOpen = () => !!(S&&(S.demo||S.alles));
+const _levelOpenW=levelOpen; levelOpen=function(w,i){ return allesOpen()||_levelOpenW(w,i) };
+const _toetsOpenW=toetsOpen; toetsOpen=function(w){ return allesOpen()||_toetsOpenW(w) };
+function wisselDocKlas(klas){ if(!S||!S.alles) return; S.dklas=klas; bewaar(); go('account') }
+
+function klasKnoppen(huidig, actie){
+  return KLASSEN.map(k=>`<button class="knop ${k===huidig?'':'zacht'} klein" onclick="${actie}('${k}')">${esc(acKlasLabel(k))}</button>`).join(' ');
+}
+
+const _accountScherm = SCHERMEN.account;
+SCHERMEN.account = function(...a){
+  if(S&&S.demo) return `<div class="wrap" style="max-width:640px">${kop('Docentweergave','go(\'home\')')}
+   <div class="kaart"><p style="margin-top:0">Je bekijkt de leerlingomgeving${SITE.klasWissel?` van <b>${esc(acKlasLabel(S.klas))}</b>`:''}. Alles staat open. Wat je hier oefent wordt niet opgeslagen op de server.</p>
+    ${SITE.klasWissel?`<p class="zacht" style="margin-bottom:6px">Wissel van klas</p><div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${klasKnoppen(S.klas,'wisselDemo')}</div>`:''}
+    <div class="voet" style="justify-content:flex-start;margin-top:16px"><button class="knop" onclick="stopDemo()">Stop docentweergave</button></div></div></div>`;
+  let h=_accountScherm(...a); if(!S) return h;
+  if(S.alles&&typeof kijkKlas==='function') h=h.replace(/(<div class="sectie">|<p class="zacht" style="font-size:13px">Versie)/, `<div class="kaart" style="border:2px solid var(--acc)"><p style="margin-top:0"><b>👩‍🏫 Docentaccount.</b> Alle levels, toetsen en casussen staan open. Je bekijkt nu <b>${esc(acKlasLabel(kijkKlas()))}</b>.</p>
+    <p class="zacht" style="margin-bottom:6px">Wissel van klas</p><div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${klasKnoppen(kijkKlas(),'wisselDocKlas')}</div></div>$1`);
+  const blok = uitlogStap
+    ? `<div class="kaart" style="border:2px solid var(--fout)"><h3 style="margin-top:0">Weet je het zeker?</h3>
+       ${geenServerAccount()?'<p>Dit account staat niet op de server. Na het uitloggen is de voortgang op dit apparaat weg en kun je die niet terughalen.</p>':'<p>Schrijf eerst je gegevens op. Zonder speler-ID en herstelcode kun je je voortgang niet terughalen.</p>'}
+       <p style="font-size:18px">Speler-ID <b>${esc(S.id||'–')}</b> · Herstelcode <b>${esc(S.code||'–')}</b></p>
+       <div class="voet" style="justify-content:flex-start;gap:8px"><button class="knop" style="background:var(--fout)" onclick="uitloggen()">Ja, uitloggen</button><button class="knop zacht" onclick="uitlogStap=false;go('account')">Annuleer</button></div></div>`
+    : `<div class="kaart"><p class="zacht" style="margin-top:0">Wil iemand anders dit apparaat gebruiken? Log dan uit. Je voortgang blijft op de server bewaard.</p><button class="knop zacht" onclick="uitloggen()">Uitloggen</button></div>`;
+  return h.replace(/(<p class="zacht" style="font-size:13px">Versie)/, `<div class="sectie">Uitloggen</div>${blok}$1`);
+};
+
+// docentendashboard: knop om de leerlingomgeving te bekijken (alleen na de docentcode)
+const _docentSchermAc = SCHERMEN.docent;
+SCHERMEN.docent = function(...a){
+  let h=_docentSchermAc(...a); if(!D) return h;
+  const knoppen = SITE.klasWissel ? klasKnoppen('','startDemo') : `<button class="knop zacht klein" onclick="startDemo()">Bekijk de leerlingomgeving</button>`;
+  return h.replace(/<\/div>\s*$/, `<div class="kaart" style="margin-top:16px"><h3 class="zijkop" style="margin-bottom:6px">Leerlingomgeving bekijken</h3>
+   <p class="zacht" style="margin:0 0 10px;font-size:15px">Laat zien wat een leerling ziet, met alles open. Een account op dit apparaat blijft bewaard en komt terug als je stopt.</p>
+   <div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${knoppen}</div></div></div>`);
+};
+
+// in de docentweergave en voor een docentaccount: duidelijke knop bovenin
+const _navAc = nav;
+nav = function(...a){ _navAc(...a); const p=$('#profiel'); if(p&&S&&(S.demo||S.alles)&&p.innerHTML&&!p.querySelector('.demoWissel'))
+  p.insertAdjacentHTML('afterbegin',`<button class="knop zacht klein demoWissel" style="margin-right:8px" onclick="go('account')" title="${S.demo?'Docentweergave: wisselen of stoppen':'Docentaccount'}">👩‍🏫 ${SITE.klasWissel?esc(acKlasLabel(acKijkKlas()))+' · wissel':(S.demo?'Docentweergave':'Docent')}</button>`) };
+
+// welkomscherm: ingang voor de docent (zonder account)
+const _welkomSchermAc = SCHERMEN.welkom;
+SCHERMEN.welkom = function(...a){ const h=_welkomSchermAc(...a); if(h.includes("go('docent')")) return h;
+  const knop='<p class="mid" style="margin-top:20px"><button class="knop zacht klein" onclick="go(\'docent\')">🔑 Docent</button></p>';
+  const i=h.indexOf('<p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad');
+  return i>=0 ? h.slice(0,i)+knop+h.slice(i) : h.replace(/<\/div>(\s*)$/, knop+'</div>$1') };
+
+// ===== Top 5 examenonderwerpen =====
+// De vijf eindtermen die op de centrale examens van deze site (SITE.examens) de meeste punten opleveren (samen meer dan de helft).
+// De volgorde en het aandeel worden uit de examenvragen zelf berekend, zodat het klopt als er examens bijkomen.
+const TOP5_N = 5;
+let _top5 = null;
+function top5(){
+  if(_top5) return _top5;
+  const p={}; let tot=0;
+  (typeof EXAMEN!=='undefined'?EXAMEN.vragen:[]).forEach(v=>{ if(!v.e||!EINDTERMEN[v.e]) return; const n=v.pnt||1; p[v.e]=(p[v.e]||0)+n; tot+=n });
+  _top5 = Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,TOP5_N).map(([e,n])=>({e,pct:Math.round(n/tot*100),aand:n/tot}));
+  return _top5;
+}
+const top5Totaal = () => Math.round(top5().reduce((a,x)=>a+x.aand,0)*100);
+
+// vragen bij één onderwerp: n oefenvragen (levels en rekensommen) en m examenvragen
+function top5Vragen(e, n, m, al){
+  al=al||new Set();
+  const oef=shuffle(alleVragen().filter(v=>v.w!=='ex'&&v.e===e&&autoNakijk(v)&&!al.has(v.id)&&(typeof laagTelt!=='function'||laagTelt(v.lg))));
+  const gens=Object.keys(GENS).filter(g=>{ try{ return maakGen(g).e===e }catch(x){ return false } });
+  const ex=shuffle(alleVragen().filter(v=>v.w==='ex'&&v.e===e&&autoNakijk(v)&&!al.has(v.id)));
+  const uit=[];
+  // oefendeel: ongeveer een derde rekensommen als die er zijn
+  const nGen=gens.length?Math.min(Math.round(n/3),n):0;
+  oef.slice(0,n-nGen).forEach(v=>uit.push(v));
+  while(uit.length<n&&gens.length) uit.push(maakGen(pick(gens)));
+  ex.slice(0,m).forEach(v=>uit.push(v));
+  // te weinig examenvragen: aanvullen met oefenvragen
+  oef.slice(n-nGen).forEach(v=>{ if(uit.length<n+m) uit.push(v) });
+  uit.forEach(v=>{ al.add(v.id); delete v._mix });
+  return uit;
+}
+function startTop5(e){
+  const t=top5().find(x=>x.e===e); if(!t){ melding('Dit onderwerp is er niet'); return }
+  const v=top5Vragen(e,5,5); if(v.length<4){ melding('Hier zijn nog te weinig vragen voor'); return }
+  Q={modus:'top5',titel:'Top 5 · '+EINDTERMEN[e].t,vragen:shuffle(v),i:0,res:[],terug:top5Terug}; top5Terug="go('top5')"; go('quiz');
+}
+// Top 5 mix: 15 vragen. Een onderwerp dat meer examenpunten oplevert en waar je zwakker in bent, komt vaker terug.
+function top5Verdeling(tot){
+  const t=top5(); const gw=t.map(x=>{ const s=etScore(x.e); return x.pct*(1+(100-(s==null?60:s))/100) });
+  const som=gw.reduce((a,b)=>a+b,0); const aantal=t.map((_,i)=>Math.max(2,Math.floor(gw[i]/som*tot)));
+  let over=tot-aantal.reduce((a,b)=>a+b,0);
+  const volg=t.map((_,i)=>i).sort((a,b)=>(gw[b]/som*tot-Math.floor(gw[b]/som*tot))-(gw[a]/som*tot-Math.floor(gw[a]/som*tot)));
+  for(let k=0;over>0;k++,over--) aantal[volg[k%volg.length]]++;
+  for(let k=0;over<0;k++){ const i=aantal.indexOf(Math.max(...aantal)); aantal[i]--; over++ }
+  return t.map((x,i)=>({e:x.e,n:aantal[i]}));
+}
+function startTop5Mix(){
+  const al=new Set(); let v=[];
+  top5Verdeling(15).forEach(x=>{ const ex=Math.ceil(x.n/2); v=v.concat(top5Vragen(x.e,x.n-ex,ex,al)) });
+  if(v.length<5){ melding('Hier zijn nog te weinig vragen voor'); return }
+  Q={modus:'top5',titel:'Top 5 mix',vragen:shuffle(v).slice(0,15),i:0,res:[],terug:top5Terug}; top5Terug="go('top5')"; go('quiz');
+}
+
+// inhoud van het top 5-scherm; ook gebruikt als tab in de Eindexamentrainer (terug = waar de quiz daarna heen gaat)
+let top5Terug="go('top5')";
+function top5Inhoud(terug){
+  const t=top5(); const tg=JSON.stringify(terug||"go('top5')").replace(/"/g,'&quot;');
+  const rij=x=>{ const s=etScore(x.e);
+    return `<button class="lv" onclick="top5Terug=${tg};startTop5('${x.e}')"><span class="med" style="font-size:20px;font-weight:800">${x.pct}%</span>
+      <span style="flex:1"><b>${esc(EINDTERMEN[x.e].t)}</b>
+       <span class="t5balk" title="${x.pct}% van de examenpunten"><i style="width:${Math.min(100,x.pct*4)}%"></i></span>
+       <small>${x.pct}% van de examenpunten · jouw score: ${s==null?'nog niet genoeg geoefend':s+' van 100'} · tik voor 10 vragen</small></span><span class="zacht">›</span></button>` };
+  return `<div class="kaart" style="margin-bottom:10px"><p style="margin:0">Deze vijf onderwerpen leveren samen <b>${top5Totaal()}% van alle punten</b> op ${esc(SITE.examens)}. Wie deze goed beheerst, heeft al meer dan de helft van het examen binnen.</p>
+    <div class="voet" style="justify-content:flex-start;margin:12px 0 0"><button class="knop" onclick="top5Terug=${tg};startTop5Mix()">🔥 Top 5 mix · 15 vragen</button></div>
+    <p class="zacht" style="font-size:14px;margin:8px 0 0">In de mix komen onderwerpen met meer examenpunten vaker terug, en ook de onderwerpen waar jij nog zwak in bent. De helft zijn echte examenvragen.</p></div>
+   <div class="kaart">${t.map(rij).join('')}</div>`;
+}
+SCHERMEN.top5 = function(){
+  return `<div class="wrap" style="max-width:760px">${kop('Top 5 examenonderwerpen',"go('leren')")}${top5Inhoud("go('top5')")}</div>${VOET()}`;
+};
+
+// tegel op het Leren-scherm, direct na Slim oefenen
+const _lerenT5 = SCHERMEN.leren;
+SCHERMEN.leren = function(){ const h=_lerenT5();
+  const tg=`<button class="uitdaging" onclick="go('top5')"><span class="thumb" style="background:var(--bg);display:grid;place-items:center;font-size:28px">🔥</span><span><b>Top 5 examenonderwerpen</b><small>De vijf onderwerpen die samen ${top5Totaal()}% van het examen zijn. Oefen ze apart of als mix</small></span></button>`;
+  const i=h.indexOf('<button class="uitdaging"', h.indexOf('startSlim()'));
+  return i>0 ? h.slice(0,i)+tg+h.slice(i) : h };
+
+// ---- docent: klasscore op de top 5 ----
+function dTop5Blok(l){
+  const rij=x=>{ const sc=l.map(s=>({s,v:etPct((s.et||{})[x.e])})).filter(y=>y.v!=null); const v=sc.length?Math.round(sc.reduce((a,y)=>a+y.v,0)/sc.length):null;
+    return `<div class="rij" style="display:block">${balk(v,`<span style="font-size:14px">${esc(EINDTERMEN[x.e].t)} <span class="zacht">(${x.pct}%)</span></span>`).replace('class="domein"','class="domein" style="grid-template-columns:minmax(150px,1.3fr) 1fr 44px;border:0;padding:0"')}
+      <div class="zacht" style="font-size:13px">${sc.length} lln met score${sc.filter(y=>y.v<50).length?` · onder 50: ${sc.filter(y=>y.v<50).length}`:''}</div></div>` };
+  return `<div class="kaart" style="margin-bottom:14px"><b>Top 5 examenonderwerpen</b> <span class="zacht" style="font-size:13px">(samen ${top5Totaal()}% van de examenpunten · gemiddelde score van de klas)</span>${top5().map(rij).join('')}</div>`;
+}
+if(typeof dKlassikaal==='function'){
+  const _dKlasT5 = dKlassikaal;
+  dKlassikaal = function(sp){ const h=_dKlasT5(sp); const klassen=[...new Set(sp.map(s=>s.klas))].sort();
+    let out=h; klassen.forEach(k=>{ const kop=`<div class="sectie">${esc(k)} · `; const i=out.indexOf(kop); if(i<0) return;
+      const j=out.indexOf('<div style="display:grid', i); if(j<0) return;
+      out=out.slice(0,j)+dTop5Blok(sp.filter(s=>s.klas===k))+out.slice(j) });
+    return out };
+}
+
+// ===== Signalen per klas (docentendashboard, gedeeld) =====
+// Tab "Signalen": per klas in één oogopslag wie aandacht nodig heeft en wat je in de les bespreekt.
+// Alles komt uit de gegevens die het dashboard al ophaalt (actie 'overzicht'); er is geen nieuwe servercode nodig.
+//  🔴 stil         al een week of langer niet geoefend (of nog nooit)
+//  🟠 minder       oefende eerder flink, maar de laatste 7 dagen veel minder (minder dan een derde van zijn gewone week)
+//  🟠 proeftoets   laatste cijfer van een proeftoets onder de 5,5
+//  🟠 vast         drie of meer onderwerpen met een score onder de 40, of een herhaalronde die blijft groeien
+//  🟢 goed bezig   meeste oefentijd van de klas deze week
+const SG = { stilDagen: 7, minderDeel: 1/3, minderMin: 30*60, zwakScore: 40, zwakN: 3, herhaalN: 25 };
+let sgOpen = {};   // welke klassen zijn uitgeklapt
+
+const sgNaamPt = key => { const s=String(key); if(s.includes('|')) return s.split('|')[1]||s;
+  const w=(typeof WERELDEN!=='undefined'?WERELDEN:[]).find(x=>x.id===s); return w?(w.naam||w.t||s):s };
+const sgMin = sec => Math.round((sec||0)/60);
+// oefentijd in de laatste n dagen, vanaf 'van' dagen geleden
+function sgTijd(s, van, n){ let t=0; for(let i=van;i<van+n;i++){ const d=new Date(Date.now()-i*864e5);
+  const id=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); t+=(s.dag||{})[id]||0 } return t }
+
+function sgVoor(s){
+  const uit=[]; const d=dagenSinds(s.laatst);
+  if(d==null||d>=SG.stilDagen) uit.push({k:'rood', ic:'🔴', t:d==null?'nog nooit geoefend':`${d} dagen niet geoefend`, w:1000+(d==null?999:d)});
+  else {
+    const nu=sgTijd(s,0,7), eerder=sgTijd(s,7,21)/3;
+    if(eerder>=SG.minderMin&&nu<eerder*SG.minderDeel) uit.push({k:'oranje', ic:'🟠', t:`oefent minder: ${sgMin(nu)} min deze week, normaal ${sgMin(eerder)} min`, w:300});
+  }
+  const pt=Object.entries(s.pt||{}).map(([key,r])=>({key,c:r.l!=null?r.l:r.b})).filter(x=>x.c!=null&&x.c<5.5);
+  if(pt.length) uit.push({k:'oranje', ic:'🟠', t:'proeftoets onvoldoende: '+pt.slice(0,3).map(x=>`${sgNaamPt(x.key)} (${String(x.c).replace('.',',')})`).join(', ')+(pt.length>3?' en meer':''), w:200+pt.length});
+  const zwak=Object.entries(s.et||{}).map(([c,et])=>({c,v:etPct(et)})).filter(x=>x.v!=null&&x.v<SG.zwakScore).sort((a,b)=>a.v-b.v);
+  if(zwak.length>=SG.zwakN) uit.push({k:'oranje', ic:'🟠', t:`loopt vast op ${zwak.length} onderwerpen, zoals `+zwak.slice(0,2).map(x=>esc((EINDTERMEN[x.c]||{}).t||x.c)).join(' en '), w:150+zwak.length, html:1});
+  const hh=typeof s.herhaal==='number'?s.herhaal:(s.herhaal||[]).length;
+  if(hh>=SG.herhaalN) uit.push({k:'oranje', ic:'🟠', t:`${hh} vragen in de herhaalronde`, w:100});
+  return uit;
+}
+
+function sgBespreek(l){
+  const minN=Math.max(2,Math.ceil(l.length*0.25));
+  return Object.keys(EINDTERMEN).map(c=>{ const sc=l.map(s=>etPct((s.et||{})[c])).filter(v=>v!=null);
+      return {c,n:sc.length,v:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null,laag:sc.filter(v=>v<50).length} })
+    .filter(x=>x.n>=minN).sort((a,b)=>a.v-b.v).slice(0,3);
+}
+
+function dSignalen(sp){
+  const klassen=[...new Set(sp.map(s=>s.klas))].sort();
+  const lnk=s=>`<a href="#" onclick="dSel='${esc(s.id)}';tekenDocent();return false" style="color:var(--acc);font-weight:700">${esc(s.naam)}</a>`;
+  const kleur={rood:'var(--fout)',oranje:'var(--goud)'};
+  const uitleg=`<div class="kaart" style="margin-bottom:14px"><p style="margin:0">Per klas wie aandacht nodig heeft. 🔴 = al ${SG.stilDagen} dagen of langer niet geoefend. 🟠 = oefent veel minder dan normaal, proeftoets onvoldoende, loopt vast op meerdere onderwerpen of heeft een grote herhaalronde. 🟢 = goed bezig deze week. Klik op een naam voor de details.</p></div>`;
+  return uitleg+klassen.map(k=>{
+    const l=sp.filter(s=>s.klas===k);
+    const rijen=l.map(s=>({s,sg:sgVoor(s)})).filter(x=>x.sg.length).sort((a,b)=>Math.max(...b.sg.map(x=>x.w))-Math.max(...a.sg.map(x=>x.w))||a.s.naam.localeCompare(b.s.naam,'nl'));
+    const rood=rijen.filter(x=>x.sg.some(y=>y.k==='rood')).length, oranje=rijen.length-rood;
+    const top=l.filter(s=>(s.tijdWeek||0)>=10*60).sort((a,b)=>(b.tijdWeek||0)-(a.tijdWeek||0)).slice(0,3);
+    const bespreek=sgBespreek(l);
+    const open=sgOpen[k]||rijen.length<=8, zicht=open?rijen:rijen.slice(0,8);
+    return `<div class="sectie">${esc(k)} · ${l.length} leerlingen · ${rood?`<span style="color:var(--fout)">🔴 ${rood}</span> · `:''}${oranje?`<span style="color:var(--goud)">🟠 ${oranje}</span> · `:''}${l.length-rijen.length} zonder signaal</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+     <div class="kaart" style="min-width:0"><b>Aandacht nodig</b>
+      ${zicht.length?zicht.map(x=>`<div class="rij" style="display:block">${lnk(x.s)}${x.sg.map(y=>`<div style="font-size:14px;margin-top:2px;color:${kleur[y.k]}">${y.ic} <span style="color:var(--ink,inherit)">${y.html?y.t:esc(y.t)}</span></div>`).join('')}</div>`).join('')
+        :'<p class="zacht" style="margin:6px 0 0">Geen signalen in deze klas. 👍</p>'}
+      ${rijen.length>8?`<p style="margin:8px 0 0"><a href="#" onclick="sgOpen['${esc(k)}']=${open?0:1};tekenDocent();return false">${open?'Minder tonen':`Alle ${rijen.length} tonen`}</a></p>`:''}</div>
+     <div class="kaart"><b>Bespreek in de les</b> <span class="zacht" style="font-size:13px">(zwakste onderwerpen van de klas)</span>
+      ${bespreek.length?bespreek.map(x=>`<div class="rij" style="display:block"><span style="font-size:15px">${esc(EINDTERMEN[x.c].t)}</span><div class="zacht" style="font-size:13px">gemiddeld <b style="color:${kleurScore(x.v)}">${x.v}</b> · ${x.laag} van ${x.n} lln onder de 50</div></div>`).join('')
+        :'<p class="zacht" style="margin:6px 0 0">Nog te weinig gegevens.</p>'}
+      ${top.length?`<div style="margin-top:12px"><b>🟢 Goed bezig deze week</b></div>${top.map(s=>`<div class="rij">${lnk(s)}<span style="flex:1"></span><span class="zacht" style="font-size:13px">${sgMin(s.tijdWeek)} min</span></div>`).join('')}`:''}</div>
+    </div>`;
+  }).join('')||'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen.</p></div>';
+}
+if(typeof DOC_TABS!=='undefined') DOC_TABS.push({id:'signalen', t:'🚦 Signalen', f:dSignalen, na:'overzicht'});
+
 // ===== Samenvattingen (alleen voor de docent) =====
 // Tab 'Samenvatting' in het docentendashboard. Per hoofdstuk een kant-en-klare samenvatting uit de lesstof van deze site
 // (uitleg, begrippen met de laag kern/methode/verdieping, oefenvragen en examenvragen), en een samensteller: kies
 // hoofdstukken, paragrafen en uitlegblokken, pas de tekst eventueel aan en druk af of bewaar als pdf.
 // Leerlingen zien dit niet: het zit achter de docentcode.
-// Instellingen per site (de rest van dit bestand is in alle oefensites gelijk):
-const SM_CFG = {
-  vak: 'Economie 3 mavo',
-  groep: 'wereld',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
-  exPerHfd: true,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
-  sleutel: 'eco3m-sm',  // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
-  bron: 'de hoofdstukken en begrippenlijsten op deze oefensite, de syllabus (eindtermen) en de centrale examens economie vmbo-gt'
-};
+// De instellingen per site (SM_CFG: vak, groepering, opslagsleutel, bron) staan in src/site.js van elke site.
 
 const SM_KEY = SM_CFG.sleutel;
 const SM_OPT = {doel:1, uitleg:1, begrip:1, oef:1, opg:0, ex:1, exN:2, antw:1, kern:0, et:1};
@@ -3201,36 +3473,6 @@ function smAfdrukken(){ if(!document.getElementById('smBlad')) return;
 function smDownload(){ if(!document.getElementById('smBlad')) return; const t=((document.querySelector('#smBlad h1')||{}).textContent||'samenvatting');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([smHtml()],{type:'text/html'}));
   a.download=t.replace(/[^\w\-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,60)+'.html'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove() },500) }
-
-// ===== Uitloggen =====
-// De voortgang staat op de server; met speler-ID en herstelcode haal je hem terug.
-let uitlogStap=false;
-// account dat niet (meer) op de server staat: de voortgang kan toch niet naar de server, dus uitloggen mag altijd
-const geenServerAccount = ()=> !S||!S.id||/^LOKAAL-/.test(S.id)||/Onbekend speler-ID/i.test(typeof syncFout==='string'?syncFout:'');
-async function uitloggen(){
-  if(!uitlogStap){ uitlogStap=true; go('account'); return }
-  if(serverModus()&&S&&!geenServerAccount()){ await sync(); if(syncStatus!=='ok'&&!geenServerAccount()){ melding('Je voortgang is nog niet opgeslagen op de server. Zorg voor internet en probeer het opnieuw.',5000); return } }
-  uitlogStap=false; S=null; try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-reserve') }catch(e){} go('welkom'); melding('Je bent uitgelogd.');
-}
-const _accountScherm = SCHERMEN.account;
-SCHERMEN.account = function(a){
-  const h=_accountScherm(a); if(!S) return h;
-  const blok = uitlogStap
-    ? `<div class="kaart" style="border:2px solid var(--fout)"><h3 style="margin-top:0">Weet je het zeker?</h3>
-       ${geenServerAccount()?`<p>Dit account staat niet op de server. Na uitloggen is de voortgang op dit apparaat weg.</p>`:`<p>Schrijf eerst je gegevens op. Zonder speler-ID en herstelcode kun je je voortgang niet terughalen.</p>`}
-       <p style="font-size:18px">Speler-ID <b>${esc(S.id||'–')}</b> · Herstelcode <b>${esc(S.code||'–')}</b></p>
-       <div class="voet" style="justify-content:flex-start;gap:8px"><button class="knop" style="background:var(--fout)" onclick="uitloggen()">Ja, uitloggen</button><button class="knop zacht" onclick="uitlogStap=false;go('account')">Annuleer</button></div></div>`
-    : `<div class="kaart"><p class="zacht" style="margin-top:0">Wil iemand anders dit apparaat gebruiken? Log dan uit. Je voortgang blijft op de server bewaard.</p><button class="knop zacht" onclick="uitloggen()">Uitloggen</button></div>`;
-  return h.replace(/(<p class="zacht" style="font-size:13px">Versie)/, `<div class="sectie">Uitloggen</div>${blok}$1`);
-};
-
-// ===== Verbeterde versies van vragen =====
-// Sleutel = id van de oude vraag. De nieuwe versie vervangt de oude overal en krijgt een eigen id (oud id + '~2'),
-// zodat de cijfers van de nieuwe versie opnieuw beginnen. Velden zoals in de gewone vragen (t, q, o, a, u, p ...).
-// Voorbeeld:
-// 'D.h3.1.m02': { id:'D.h3.1.m02~2', t:'mc', q:'…', o:['goed','fout','fout','fout'], a:0, u:'uitleg' },
-const VERBETERD = {
-};
 
 // ===== Zelflerende vragenbank =====
 // De app houdt per vraag bij hoe hij loopt bij alle leerlingen samen (server-actie 'vraagstats') en stuurt daarop bij:
@@ -3448,6 +3690,23 @@ function dKwaliteit(sp) {
     <div class="kaart">${lijst.length ? lijst.slice(0, 60).map(kaart).join('') : '<p class="zacht" style="margin:0">Geen vragen in deze lijst.</p>'}${lijst.length > 60 ? `<p class="zacht">… en nog ${lijst.length - 60}.</p>` : ''}</div>
     ${varianten.length ? `<div class="sectie">Nieuw gemaakte vervangvragen</div><div class="kaart">${varianten.map(x => `<div class="rij"><b style="min-width:52px">${pct(x.c.p)} goed</b><span style="flex:1;font-size:14px">Variant van: ${esc(x.orig.q || '')}</span><span class="zacht" style="font-size:13px">${x.c.tot} pogingen · origineel ${pct((vkCijfers(x.orig.id, bron) || {}).p)}</span></div>`).join('')}</div>` : ''}`;
 }
+
+// ===== Automatisch bijwerken =====
+// GitHub Pages laat browsers de pagina tot 10 minuten bewaren. De app vraagt daarom bij het openen en bij terugkomen
+// in de app het bouwnummer op (version.json, nooit uit de cache). Is er een nieuwere versie, dan laadt de app die meteen.
+const BOUW = '074f51e380';
+async function checkUpdate(){
+  if(location.protocol==='file:'||!BOUW||BOUW.startsWith('/*')) return;
+  if(typeof scherm!=='undefined'&&(scherm==='quiz'||scherm==='exvol')) return;   // niet midden in een oefening
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const j=await r.json(); if(!j.bouw||j.bouw===BOUW) return;
+    const u=new URL(location.href); if(u.searchParams.get('v')===j.bouw) return;   // al geprobeerd: geen lus
+    u.searchParams.set('v',j.bouw); location.replace(u.toString());
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate() });
 
 start();
 </script>
