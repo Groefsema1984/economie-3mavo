@@ -110,7 +110,7 @@ function sync_(d) {
 }
 
 function overzicht_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  if (String(d.docentcode) !== String(CFG.DOCENT_CODE) && !isMaster_(d.docentcode)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
   const sp = sheet_('Spelers'); const rijen = sp.getLastRow() > 1 ? sp.getRange(2, 1, sp.getLastRow() - 1, 18).getValues() : [];
   const data = {}; const db = sheet_('Data');
   if (db.getLastRow() > 1) db.getRange(2, 1, db.getLastRow() - 1, 2 + DATA_KOL).getValues().forEach(function (x) {
@@ -126,7 +126,7 @@ function overzicht_(d) {
 // ---------- Oefenmodus per klas (examen = alleen kernbegrippen, toets = kern en methode) ----------
 function leesKlasModus_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('KLASMODUS') || '{}'); } catch (e) { return {}; } }
 function klasmodus_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  if (String(d.docentcode) !== String(CFG.DOCENT_CODE) && !isMaster_(d.docentcode)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
   if (CFG.KLASSEN.indexOf(d.klas) < 0) throw new Error('Onbekende klas');
   const m = leesKlasModus_();
   if (d.modus === 'examen' || d.modus === 'toets') m[d.klas] = d.modus; else delete m[d.klas];
@@ -178,7 +178,7 @@ function leesBeheer_() {
   return o;
 }
 function vraagbeheer_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  if (String(d.docentcode) !== String(CFG.DOCENT_CODE) && !isMaster_(d.docentcode)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
   const id = String(d.id || '').slice(0, 120); if (!id) throw new Error('Geen vraag gekozen');
   const props = PropertiesService.getScriptProperties();
   if (d.status === 'uit' || d.status === 'aan') props.setProperty('VB:' + id, d.status); else props.deleteProperty('VB:' + id);
@@ -271,4 +271,10 @@ function samenvat_(s) {
     sprint: s.sprint || null, pt: s.pt || {}, exr: s.exr || {}, kv: s.kv || null, lmodus: s.lmodus || null, herhaal: (s.herhaal || []).length, aangemaakt: s.aangemaakt || 0, munten: (s.mVerd || 0) - (s.mUit || 0),
     brons: Object.keys(lv).filter(function (k) { return lv[k].best >= 6; }).length,
     toetsen: Object.keys(toets).filter(function (k) { return toets[k].klaar; }).length };
+}
+
+/** Master-ontwikkelaarscode van de maker (scripteigenschap MASTER_CODE, in al zijn apps dezelfde). Niet ingesteld = uit. */
+function isMaster_(c) {
+  const m = String(PropertiesService.getScriptProperties().getProperty('MASTER_CODE') || '').trim().toLowerCase();
+  return m.length >= 12 && String(c || '').trim().toLowerCase() === m;
 }
