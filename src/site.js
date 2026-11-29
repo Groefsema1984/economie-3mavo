@@ -3,8 +3,9 @@
 //  id          korte naam, ook gebruikt voor opslagsleutels (alle sites delen dezelfde github.io-origin, dus elke site een eigen sleutel)
 //  vak         naam van het vak zoals leerlingen en docent die zien
 //  examens     hoe de examens van deze site in teksten heten
+//  ptAantal    proeftoetsuitslag is het aantal goed (van PROEF_N), niet een cijfer
 //  klasWissel  in de docentweergave van klas kunnen wisselen (zinvol als de inhoud per klas verschilt, zoals havo/vwo)
-const SITE = { id:'eco3m', vak:'Economie 3 mavo', examens:'de eindexamens economie vmbo-gt (2018-2026)', klasWissel:false };
+const SITE = { id:'eco3m', vak:'Economie 3 mavo', examens:'de eindexamens economie vmbo-gt (2018-2026)', klasWissel:false, ptAantal:true };
 
 // Samenvattingstool (gedeeld/samenvatting.js)
 const SM_CFG = {
