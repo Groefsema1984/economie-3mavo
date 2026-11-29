@@ -57,6 +57,7 @@ function tekenDocent(){
   const stams=[...new Set(D.spelers.map(s=>s.stam).filter(Boolean))].sort();
   const sp=D.spelers.filter(s=>(dKlas==='alle'||s.klas===dKlas)&&(dStam==='alle'||s.stam===dStam));
   const tabs=[['overzicht','Overzicht'],['klassikaal','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
+  if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
     <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle clusters</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
     <select style="max-width:150px" onchange="dStam=this.value;dSel=null;tekenDocent()"><option value="alle">Alle klassen</option>${stams.map(k=>`<option ${k===dStam?'selected':''}>${esc(k)}</option>`).join('')}</select>
@@ -69,8 +70,8 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klassikaal:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen}[dTab](sp);
-  o.innerHTML=kopbalk+(sp.length||dSel?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
+  else inhoud = {overzicht:dOverzicht,klassikaal:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
+  o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
 function dOverzicht(sp){
